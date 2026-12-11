@@ -1,0 +1,89 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================================
+   Heroes — Custom Styles
+   (moved from the original inline <style> block)
+   ========================================================================== */
+
+* {
+  box-sizing: border-box;
+}
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: #F4F5F9;
+  color: #0F172A;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4, .font-display {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+}
+
+/* Custom Slim Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 9999px;
+  transition: background 0.2s ease;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #4F46E5;
+}
+
+/* Crisp SaaS Entrance Animations */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-enter {
+  animation: fadeSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.stagger-1 { animation-delay: 0.03s; }
+.stagger-2 { animation-delay: 0.06s; }
+.stagger-3 { animation-delay: 0.09s; }
+.stagger-4 { animation-delay: 0.12s; }
+.stagger-5 { animation-delay: 0.15s; }
+.stagger-6 { animation-delay: 0.18s; }
+
+/* Sidebar Collapsed State */
+#sidebar.collapsed {
+  width: 76px;
+}
+#sidebar.collapsed .nav-label,
+#sidebar.collapsed .nav-chevron,
+#sidebar.collapsed .sub-menu-list,
+#sidebar.collapsed .brand-text,
+#sidebar.collapsed .profile-info,
+#sidebar.collapsed .profile-dots {
+  display: none !important;
+}
+#sidebar.collapsed .nav-item-btn {
+  justify-content: center;
+  padding-left: 0;
+  padding-right: 0;
+}
+#sidebar.collapsed #sidebar-collapse-icon {
+  transform: rotate(180deg);
+}
+
+/* Smooth Dropdown & Modal Transitions */
+.dropdown-panel {
+  transform-origin: top right;
+  transition: opacity 0.18s ease, transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.drawer-panel {
+  transition: transform 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+}

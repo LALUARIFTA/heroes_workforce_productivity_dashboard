@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Heroes — Workforce & Productivity Dashboard</title>
+  <meta
+    name="description"
+    content="Heroes — a free, open-source Workforce & Productivity Dashboard template. Time tracking, attendance, employees, projects, tasks, leave management, reports, and more. Built with Tailwind CSS, Chart.js, and vanilla JavaScript."
+  />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg" />
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Compiled Tailwind CSS (run `npm run build:css` after editing classes) -->
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body class="h-screen overflow-hidden flex bg-[#F4F5F9] text-[#0F172A] select-none sm:select-auto">
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="mobile-sidebar-backdrop" class="fixed inset-0 bg-slate-900/40 backdrop-blur-[2px] z-40 hidden lg:hidden transition-opacity" onclick="closeMobileSidebar()"></div>
+
+  <!-- LEFT FIXED SIDEBAR -->
+  <aside id="sidebar" class="fixed lg:static inset-y-0 left-0 z-50 w-[244px] bg-white border-r border-[#E8EBF2] flex flex-col shrink-0 transition-all duration-200 -translate-x-full lg:translate-x-0">
+    <!-- Brand Header -->
+    <div class="h-[68px] px-4 flex items-center justify-between border-b border-[#E8EBF2]/70 shrink-0">
+      <button onclick="navigateTo('dashboard')" class="flex items-center gap-2.5 focus:outline-none group">
+        <!-- Custom Sharp Geometric SVG Logo Emblem -->
+        <div class="w-9 h-9 rounded-xl bg-[#4F46E5] flex items-center justify-center shadow-sm shadow-indigo-500/25 shrink-0 group-hover:bg-[#4338CA] transition-colors">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M5 4H9.5V10.5H14.5V4H19V20H14.5V14H9.5V20H5V4Z" fill="#FFFFFF"/>
+            <rect x="14.5" y="4" width="4.5" height="4.5" rx="1" fill="#F59E0B"/>
+          </svg>
+        </div>
+        <span class="brand-text font-display font-bold text-[19px] tracking-tight text-[#0F172A]">Heroes</span>
+      </button>
+
+      <!-- Desktop Collapse Toggle -->
+      <button id="sidebar-collapse-btn" onclick="toggleSidebarCollapse()" title="Toggle Sidebar" class="hidden lg:flex w-7 h-7 rounded-lg items-center justify-center text-[#64748B] hover:text-[#0F172A] hover:bg-slate-100 transition-colors">
+        <i id="sidebar-collapse-icon" data-lucide="chevron-left" class="w-4 h-4 transition-transform duration-200"></i>
+      </button>
+
+      <!-- Mobile Close Button -->
+      <button onclick="closeMobileSidebar()" class="flex lg:hidden w-8 h-8 rounded-lg items-center justify-center text-[#64748B] hover:bg-slate-100">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+    </div>
+
+    <!-- Scrollable Navigation Area -->
+    <nav id="sidebar-nav" class="flex-1 overflow-y-auto px-3 py-3 space-y-1">
+      <!-- Rendered dynamically by JS -->
+    </nav>
+
+    <!-- Sidebar Footer Profile Card -->
+    <div class="p-3 border-t border-[#E8EBF2] shrink-0 relative">
+      <div class="flex items-center justify-between gap-2.5 p-2 rounded-xl hover:bg-slate-50 transition-colors cursor-pointer" onclick="toggleDropdown('profile-dropdown', event)">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="relative shrink-0">
+            <img
+              src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&h=120&q=80"
+              alt="Raka Pratama"
+              class="w-9 h-9 rounded-full object-cover border border-[#E8EBF2]"
+              onerror="avatarFallback(this, 'Raka Pratama')"
+            />
+            <span class="absolute bottom-0 right-0 w-2.5 h-2.5 bg-emerald-500 border-2 border-white rounded-full"></span>
+          </div>
+          <div class="profile-info min-w-0">
+            <p class="text-[13px] font-semibold text-[#0F172A] truncate">Raka Pratama</p>
+            <p class="text-[11px] text-[#64748B] truncate">Admin · Manager</p>
+          </div>
+        </div>
+        <button class="profile-dots w-7 h-7 rounded-lg flex items-center justify-center text-[#64748B] hover:text-[#0F172A] hover:bg-slate-100 shrink-0" aria-label="Profile options">
+          <i data-lucide="more-vertical" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Profile Dropdown -->
+      <div id="profile-dropdown" class="dropdown-panel hidden absolute bottom-[74px] left-3 right-3 bg-white rounded-xl border border-[#E8EBF2] shadow-lg shadow-slate-900/10 py-1.5 z-50">
+        <button onclick="navigateTo('settings'); closeAllDropdowns();" class="w-full px-3.5 py-2 text-left text-[13px] text-[#334155] hover:bg-[#EEF2FF] hover:text-[#4F46E5] flex items-center gap-2.5 transition-colors">
+          <i data-lucide="user" class="w-4 h-4"></i> My Profile
+        </button>
+        <button onclick="navigateTo('settings'); closeAllDropdowns();" class="w-full px-3.5 py-2 text-left text-[13px] text-[#334155] hover:bg-[#EEF2FF] hover:text-[#4F46E5] flex items-center gap-2.5 transition-colors">
+          <i data-lucide="settings" class="w-4 h-4"></i> Workspace Settings
+        </button>
+        <div class="my-1 border-t border-[#E8EBF2]"></div>
+        <button onclick="confirmResetDefaultData(); closeAllDropdowns();" class="w-full px-3.5 py-2 text-left text-[13px] text-rose-600 hover:bg-rose-50 flex items-center gap-2.5 transition-colors">
+          <i data-lucide="rotate-ccw" class="w-4 h-4"></i> Reset Data Default
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- RIGHT MAIN COLUMN -->
+  <div class="flex-1 flex flex-col min-w-0 overflow-hidden">
+
+    <!-- STICKY TOPBAR -->
+    <header class="sticky top-0 z-30 h-[68px] bg-[#F4F5F9]/90 backdrop-blur-md border-b border-[#E8EBF2]/80 px-4 lg:px-6 flex items-center justify-between gap-3 shrink-0">
+      <!-- Left: Mobile Hamburger + Global Search -->
+      <div class="flex items-center gap-3 flex-1 min-w-0">
+        <button onclick="openMobileSidebar()" class="lg:hidden w-9 h-9 rounded-xl bg-white border border-[#E8EBF2] flex items-center justify-center text-[#334155] hover:border-[#C7D2FE] shrink-0" aria-label="Open menu">
+          <i data-lucide="menu" class="w-4 h-4"></i>
+        </button>
+
+        <!-- Global Search Bar -->
+        <div class="relative w-full max-w-[340px]">
+          <i data-lucide="search" class="w-4 h-4 text-[#94A3B8] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          <input
+            id="global-search-input"
+            type="text"
+            placeholder="Search employees, projects, tasks..."
+            class="w-full bg-white/95 border border-[#E8EBF2] rounded-xl pl-10 pr-8 py-2 text-[13px] text-[#0F172A] placeholder-[#94A3B8] focus:outline-none focus:border-[#4F46E5] focus:ring-2 focus:ring-[#4F46E5]/15 transition-all"
+            oninput="handleGlobalSearch(this.value)"
+            onfocus="handleGlobalSearch(this.value)"
+          />
+          <button id="global-search-clear" onclick="clearGlobalSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-[#94A3B8] hover:text-[#334155]">
+            <i data-lucide="x" class="w-3.5 h-3.5"></i>
+          </button>
+
+          <!-- Global Search Results Dropdown -->
+          <div id="global-search-results" class="dropdown-panel hidden absolute top-full left-0 right-0 mt-2 bg-white rounded-2xl border border-[#E8EBF2] shadow-xl shadow-slate-900/10 max-h-[360px] overflow-y-auto z-50 p-2">
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Action Cluster -->
+      <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+        <!-- Date Range Picker -->
+        <div class="relative hidden md:block">
+          <button onclick="toggleDropdown('date-range-dropdown', event)" class="h-9 px-3.5 bg-white border border-[#E8EBF2] hover:border-[#C7D2FE] rounded-xl text-[13px] font-medium text-[#334155] flex items-center gap-2 transition-all">
+            <i data-lucide="calendar" class="w-4 h-4 text-[#64748B]"></i>
+            <span id="active-date-range-label">Jul 01 – Jul 31, 2026</span>
+            <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-[#94A3B8]"></i>
+          </button>
+          <div id="date-range-dropdown" class="dropdown-panel hidden absolute right-0 mt-2 w-52 bg-white rounded-xl border border-[#E8EBF2] shadow-lg shadow-slate-900/10 py-1.5 z-50">
+            <button onclick="selectDateRange('Jul 01 – Jul 31, 2026', 1)" class="w-full px-3.5 py-2 text-left text-[13px] hover:bg-[#EEF2FF] hover:text-[#4F46E5] flex items-center justify-between">
+              <span>Jul 01 – Jul 31, 2026</span>
+              <span class="date-check text-[#4F46E5]" data-range="Jul 01 – Jul 31, 2026">✓</span>
+            </button>
+            <button onclick="selectDateRange('Jun 01 – Jun 30, 2026', 0.89)" class="w-full px-3.5 py-2 text-left text-[13px] hover:bg-[#EEF2FF] hover:text-[#4F46E5] flex items-center justify-between">
+              <span>Jun 01 – Jun 30, 2026</span>
+              <span class="date-check text-[#4F46E5] hidden" data-range="Jun 01 – Jun 30, 2026">✓</span>
+            </button>
+            <button onclick="selectDateRange('Last 7 Days', 0.28)" class="w-full px-3.5 py-2 text-left text-[13px] hover:bg-[#EEF2FF] hover:text-[#4F46E5] flex items-center justify-between">
+              <span>Last 7 Days</span>
+              <span class="date-check text-[#4F46E5] hidden" data-range="Last 7 Days">✓</span>
+            </button>
+            <button onclick="selectDateRange('Q3 2026', 2.85)" class="w-full px-3.5 py-2 text-left text-[13px] hover:bg-[#EEF2FF] hover:text-[#4F46E5] flex items-center justify-between">
+              <span>Q3 2026</span>
+              <span class="date-check text-[#4F46E5] hidden" data-range="Q3 2026">✓</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Global Filter Popover -->
+        <div class="relative">
+          <button onclick="toggleDropdown('global-filter-dropdown', event)" class="relative h-9 px-3 bg-white border border-[#E8EBF2] hover:border-[#C7D2FE] rounded-xl text-[13px] font-medium text-[#334155] flex items-center gap-2 transition-all" title="Filter Dashboard">
+            <i data-lucide="sliders-horizontal" class="w-4 h-4 text-[#64748B]"></i>
+            <span class="hidden sm:inline">Filter</span>
+            <span id="global-filter-dot" class="hidden w-2 h-2 rounded-full bg-[#4F46E5] absolute -top-0.5 -right-0.5"></span>
+          </button>
+          <div id="global-filter-dropdown" class="dropdown-panel hidden absolute right-0 mt-2 w-64 bg-white rounded-2xl border border-[#E8EBF2] shadow-xl shadow-slate-900/10 p-4 z-50 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-[13px] font-semibold text-[#0F172A]">Dashboard Filters</span>
+              <button onclick="resetGlobalFilters()" class="text-[11px] font-medium text-[#4F46E5] hover:underline">Reset</button>
+            </div>
+            <div>
+              <label class="block text-[11px] font-medium text-[#64748B] mb-1">Department</label>
+              <select id="global-filter-dept" onchange="applyGlobalFilters()" class="w-full rounded-xl border border-[#E8EBF2] px-3 py-1.5 text-[13px] text-[#0F172A] focus:outline-none focus:border-[#4F46E5]">
+                <option value="All">All Departments</option>
+                <option value="Engineering">Engineering</option>
+                <option value="Design">Design</option>
+                <option value="Product">Product</option>
+                <option value="Marketing">Marketing</option>
+                <option value="HR">HR</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-medium text-[#64748B] mb-1">Employee Status</label>
+              <select id="global-filter-status" onchange="applyGlobalFilters()" class="w-full rounded-xl border border-[#E8EBF2] px-3 py-1.5 text-[13px] text-[#0F172A] focus:outline-none focus:border-[#4F46E5]">
+                <option value="All">All Statuses</option>
+                <option value="Working">Working</option>
+                <option value="In Meeting">In Meeting</option>
+                <option value="Offline">Offline</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Notification Bell -->
+        <div class="relative">
+          <button onclick="toggleDropdown('notifications-dropdown', event)" class="relative w-9 h-9 bg-white border border-[#E8EBF2] hover:border-[#C7D2FE] rounded-xl flex items-center justify-center text-[#334155] transition-all" title="Notifications">
+            <i data-lucide="bell" class="w-4 h-4"></i>
+            <span id="notif-badge" class="hidden absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-[#4F46E5] text-white text-[10px] font-bold flex items-center justify-center border-2 border-[#F4F5F9]">0</span>
+          </button>
+          <div id="notifications-dropdown" class="dropdown-panel hidden absolute right-0 mt-2 w-80 sm:w-96 bg-white rounded-2xl border border-[#E8EBF2] shadow-xl shadow-slate-900/10 z-50 overflow-hidden">
+            <div class="px-4 py-3 border-b border-[#E8EBF2] flex items-center justify-between">
+              <span class="text-[13px] font-semibold text-[#0F172A]">Notifications</span>
+              <button onclick="markAllNotificationsRead()" class="text-[12px] font-medium text-[#4F46E5] hover:underline">Mark all as read</button>
+            </div>
+            <div id="notifications-list" class="max-h-72 overflow-y-auto divide-y divide-[#E8EBF2]/60"></div>
+          </div>
+        </div>
+
+        <!-- Primary CTA + Add New -->
+        <div class="relative">
+          <button onclick="toggleDropdown('add-new-dropdown', event)" class="h-9 px-3.5 bg-[#4F46E5] hover:bg-[#4338CA] text-white rounded-xl text-[13px] font-medium flex items-center gap-1.5 shadow-sm shadow-indigo-500/20 transition-all">
+            <i data-lucide="plus" class="w-4 h-4"></i>
+            <span class="hidden sm:inline">Add New</span>
+            <i data-lucide="chevron-down" class="w-3.5 h-3.5 opacity-80"></i>
+          </button>
+          <div id="add-new-dropdown" class="dropdown-panel hidden absolute right-0 mt-2 w-48 bg-white rounded-xl border border-[#E8EBF2] shadow-xl shadow-slate-900/10 py-1.5 z-50">
+            <button onclick="openCrudModal('timeEntries'); closeAllDropdowns();" class="w-full px-3.5 py-2 text-left text-[13px] text-[#334155] hover:bg-[#EEF2FF] hover:text-[#4F46E5] flex items-center gap-2.5">
+              <i data-lucide="clock" class="w-4 h-4"></i> Log Time Entry
+            </button>
+            <button onclick="openCrudModal('tasks'); closeAllDropdowns();" class="w-full px-3.5 py-2 text-left text-[13px] text-[#334155] hover:bg-[#EEF2FF] hover:text-[#4F46E5] flex items-center gap-2.5">
+              <i data-lucide="check-square" class="w-4 h-4"></i> Add Task
+            </button>
+            <button onclick="openCrudModal('employees'); closeAllDropdowns();" class="w-full px-3.5 py-2 text-left text-[13px] text-[#334155] hover:bg-[#EEF2FF] hover:text-[#4F46E5] flex items-center gap-2.5">
+              <i data-lucide="user-plus" class="w-4 h-4"></i> Add Employee
+            </button>
+            <button onclick="openCrudModal('projects'); closeAllDropdowns();" class="w-full px-3.5 py-2 text-left text-[13px] text-[#334155] hover:bg-[#EEF2FF] hover:text-[#4F46E5] flex items-center gap-2.5">
+              <i data-lucide="folder-plus" class="w-4 h-4"></i> Create Project
+            </button>
+            <button onclick="openCrudModal('leaveRequests'); closeAllDropdowns();" class="w-full px-3.5 py-2 text-left text-[13px] text-[#334155] hover:bg-[#EEF2FF] hover:text-[#4F46E5] flex items-center gap-2.5">
+              <i data-lucide="calendar-plus" class="w-4 h-4"></i> New Leave Request
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- SCROLLABLE MAIN CONTENT AREA -->
+    <main id="main-content" class="flex-1 overflow-y-auto p-4 lg:p-6">
+      <!-- Dynamic SPA View Rendered Here -->
+    </main>
+  </div>
+
+  <!-- CRUD MODAL -->
+  <div id="crud-modal-backdrop" class="fixed inset-0 bg-slate-900/45 backdrop-blur-[2px] z-50 hidden items-center justify-center p-4" onclick="if(event.target===this) closeCrudModal()">
+    <div class="bg-white rounded-2xl border border-[#E8EBF2] shadow-2xl w-full max-w-lg max-h-[90vh] flex flex-col overflow-hidden animate-enter">
+      <div class="px-5 py-4 border-b border-[#E8EBF2] flex items-center justify-between">
+        <h3 id="crud-modal-title" class="text-[16px] font-bold text-[#0F172A]">Add Record</h3>
+        <button onclick="closeCrudModal()" class="w-8 h-8 rounded-lg flex items-center justify-center text-[#64748B] hover:bg-slate-100">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <form id="crud-modal-form" onsubmit="handleCrudFormSubmit(event)" class="p-5 overflow-y-auto space-y-4">
+        <!-- Dynamic Fields -->
+      </form>
+      <div class="px-5 py-3.5 border-t border-[#E8EBF2] bg-slate-50/70 flex items-center justify-end gap-2.5">
+        <button type="button" onclick="closeCrudModal()" class="px-4 py-2 rounded-xl border border-[#E8EBF2] bg-white text-[13px] font-medium text-[#334155] hover:bg-slate-50">Cancel</button>
+        <button type="submit" form="crud-modal-form" class="px-4 py-2 rounded-xl bg-[#4F46E5] hover:bg-[#4338CA] text-white text-[13px] font-medium shadow-sm shadow-indigo-500/20">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE-OVER DETAIL DRAWER -->
+  <div id="detail-drawer-backdrop" class="fixed inset-0 bg-slate-900/40 backdrop-blur-[2px] z-50 hidden justify-end" onclick="if(event.target===this) closeDetailDrawer()">
+    <div id="detail-drawer-panel" class="drawer-panel bg-white w-full max-w-md h-full shadow-2xl border-l border-[#E8EBF2] flex flex-col translate-x-full">
+      <div class="px-5 py-4 border-b border-[#E8EBF2] flex items-center justify-between">
+        <h3 id="detail-drawer-title" class="text-[16px] font-bold text-[#0F172A]">Details</h3>
+        <button onclick="closeDetailDrawer()" class="w-8 h-8 rounded-lg flex items-center justify-center text-[#64748B] hover:bg-slate-100">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="detail-drawer-body" class="flex-1 overflow-y-auto p-5 space-y-4"></div>
+      <div id="detail-drawer-footer" class="px-5 py-3.5 border-t border-[#E8EBF2] bg-slate-50/70 flex items-center justify-end gap-2.5"></div>
+    </div>
+  </div>
+
+  <!-- CONFIRMATION DIALOG MODAL -->
+  <div id="confirm-modal-backdrop" class="fixed inset-0 bg-slate-900/45 backdrop-blur-[2px] z-[60] hidden items-center justify-center p-4" onclick="if(event.target===this) closeConfirmModal()">
+    <div class="bg-white rounded-2xl border border-[#E8EBF2] shadow-2xl w-full max-w-sm p-5 animate-enter">
+      <div class="flex items-start gap-3.5">
+        <div class="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
+          <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+        </div>
+        <div class="flex-1">
+          <h4 id="confirm-modal-title" class="text-[15px] font-bold text-[#0F172A]">Confirm Action</h4>
+          <p id="confirm-modal-message" class="text-[13px] text-[#64748B] mt-1">Are you sure you want to proceed?</p>
+        </div>
+      </div>
+      <div class="mt-5 flex items-center justify-end gap-2.5">
+        <button onclick="closeConfirmModal()" class="px-3.5 py-2 rounded-xl border border-[#E8EBF2] bg-white text-[13px] font-medium text-[#334155] hover:bg-slate-50">Cancel</button>
+        <button id="confirm-modal-btn" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-[13px] font-medium">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[70] flex flex-col gap-2.5 pointer-events-none"></div>
+
+  <!-- Vendor Libraries (self-hosted, no CDN required) -->
+  <script src="assets/vendor/chart.umd.min.js"></script>
+  <script src="assets/vendor/lucide.min.js"></script>
+
+  <!-- Application Scripts (load order matters) -->
+  <script src="assets/js/utils.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/navigation.js"></script>
+  <script src="assets/js/topbar.js"></script>
+  <script src="assets/js/tables.js"></script>
+  <script src="assets/js/dashboard.js"></script>
+  <script src="assets/js/views.js"></script>
+  <script src="assets/js/crud.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

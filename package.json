@@ -1,0 +1,31 @@
+{
+  "name": "heroes-workforce-productivity-dashboard",
+  "version": "1.0.0",
+  "description": "Heroes — a free, open-source Workforce & Productivity Dashboard template. Static HTML + Tailwind CSS + Chart.js + vanilla JavaScript, with a fully functional CRUD engine.",
+  "keywords": [
+    "dashboard",
+    "admin-template",
+    "tailwindcss",
+    "chartjs",
+    "workforce",
+    "productivity",
+    "time-tracking",
+    "hr",
+    "vanilla-js"
+  ],
+  "license": "MIT",
+  "author": "LALUARIFTA",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/LALUARIFTA/heroes_workforce_productivity_dashboard.git"
+  },
+  "scripts": {
+    "start": "npx serve . -l 3000",
+    "dev": "npx serve . -l 3000",
+    "build:css": "tailwindcss -i ./assets/css/tailwind.css -o ./assets/css/styles.css --minify",
+    "watch:css": "tailwindcss -i ./assets/css/tailwind.css -o ./assets/css/styles.css --watch"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
+  }
+}
