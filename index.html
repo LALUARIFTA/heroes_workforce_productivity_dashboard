@@ -46,7 +46,7 @@
       </button>
 
       <!-- Mobile Close Button -->
-      <button onclick="closeMobileSidebar()" class="flex lg:hidden w-8 h-8 rounded-lg items-center justify-center text-[#64748B] hover:bg-slate-100">
+      <button aria-label="Close menu" onclick="closeMobileSidebar()" class="flex lg:hidden w-8 h-8 rounded-lg items-center justify-center text-[#64748B] hover:bg-slate-100">
         <i data-lucide="x" class="w-4 h-4"></i>
       </button>
     </div>
@@ -117,7 +117,7 @@
             oninput="handleGlobalSearch(this.value)"
             onfocus="handleGlobalSearch(this.value)"
           />
-          <button id="global-search-clear" onclick="clearGlobalSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-[#94A3B8] hover:text-[#334155]">
+          <button aria-label="Clear search" id="global-search-clear" onclick="clearGlobalSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-[#94A3B8] hover:text-[#334155]">
             <i data-lucide="x" class="w-3.5 h-3.5"></i>
           </button>
 
@@ -208,7 +208,7 @@
 
         <!-- Primary CTA + Add New -->
         <div class="relative">
-          <button onclick="toggleDropdown('add-new-dropdown', event)" class="h-9 px-3.5 bg-[#4F46E5] hover:bg-[#4338CA] text-white rounded-xl text-[13px] font-medium flex items-center gap-1.5 shadow-sm shadow-indigo-500/20 transition-all">
+          <button aria-label="Add New" onclick="toggleDropdown('add-new-dropdown', event)" class="h-9 px-3.5 bg-[#4F46E5] hover:bg-[#4338CA] text-white rounded-xl text-[13px] font-medium flex items-center gap-1.5 shadow-sm shadow-indigo-500/20 transition-all">
             <i data-lucide="plus" class="w-4 h-4"></i>
             <span class="hidden sm:inline">Add New</span>
             <i data-lucide="chevron-down" class="w-3.5 h-3.5 opacity-80"></i>
@@ -245,7 +245,7 @@
     <div class="bg-white rounded-2xl border border-[#E8EBF2] shadow-2xl w-full max-w-lg max-h-[90vh] flex flex-col overflow-hidden animate-enter">
       <div class="px-5 py-4 border-b border-[#E8EBF2] flex items-center justify-between">
         <h3 id="crud-modal-title" class="text-[16px] font-bold text-[#0F172A]">Add Record</h3>
-        <button onclick="closeCrudModal()" class="w-8 h-8 rounded-lg flex items-center justify-center text-[#64748B] hover:bg-slate-100">
+        <button aria-label="Close form" onclick="closeCrudModal()" class="w-8 h-8 rounded-lg flex items-center justify-center text-[#64748B] hover:bg-slate-100">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
@@ -264,7 +264,7 @@
     <div id="detail-drawer-panel" class="drawer-panel bg-white w-full max-w-md h-full shadow-2xl border-l border-[#E8EBF2] flex flex-col translate-x-full">
       <div class="px-5 py-4 border-b border-[#E8EBF2] flex items-center justify-between">
         <h3 id="detail-drawer-title" class="text-[16px] font-bold text-[#0F172A]">Details</h3>
-        <button onclick="closeDetailDrawer()" class="w-8 h-8 rounded-lg flex items-center justify-center text-[#64748B] hover:bg-slate-100">
+        <button aria-label="Close details" onclick="closeDetailDrawer()" class="w-8 h-8 rounded-lg flex items-center justify-center text-[#64748B] hover:bg-slate-100">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
