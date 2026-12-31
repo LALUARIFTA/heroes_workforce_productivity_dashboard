@@ -4,6 +4,8 @@
   Heroes — Workforce & Productivity Dashboard
 </h1>
 
+<p align="center">Dibuat oleh <a href="https://github.com/LALUARIFTA">Lalu Arif Trasna Ashari</a></p>
+
 <p align="center">
   A free, open-source <strong>workforce & productivity dashboard template</strong>.
   Time tracking, attendance, employees, projects, tasks, leave management, office
